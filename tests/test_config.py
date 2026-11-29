@@ -11,7 +11,7 @@ import warnings
 import httpx
 import pytest
 
-from altiplano import config, server
+from altiplano import api, config, server
 from altiplano.api import _request
 
 
@@ -178,6 +178,33 @@ def test_falls_back_to_the_file_when_the_environment_is_unset(config_file, monke
     config_file.write_text("VIKUNJA_URL=https://from.file/api/v1\n")
     monkeypatch.delenv("VIKUNJA_URL", raising=False)
     assert config._conf("VIKUNJA_URL") == "https://from.file/api/v1"
+
+
+@pytest.mark.parametrize("value", ["1", " true ", "YES", "On"])
+def test_is_truthy_reads_on_for_the_affirmative_set(value):
+    assert config._is_truthy(value) is True
+
+
+@pytest.mark.parametrize("value", ["", "0", "no", "off", "maybe", None])
+def test_is_truthy_reads_off_for_everything_else(value):
+    assert config._is_truthy(value) is False
+
+
+def test_compact_writes_reads_through_the_config_file(config_file, monkeypatch):
+    """The flag is read through `_conf`, the environment first and then the file.
+
+    A value set only in the config file therefore counts. Before the fix the flag
+    read the environment alone, and a line copied to the file did nothing.
+    """
+    config_file.write_text("ALTIPLANO_COMPACT_WRITES=1\n")
+    monkeypatch.delenv("ALTIPLANO_COMPACT_WRITES", raising=False)
+    assert api._compact_writes() is True
+
+
+def test_compact_writes_environment_wins_over_the_file(config_file, monkeypatch):
+    config_file.write_text("ALTIPLANO_COMPACT_WRITES=1\n")
+    monkeypatch.setenv("ALTIPLANO_COMPACT_WRITES", "0")
+    assert api._compact_writes() is False
 
 
 def test_base_strips_a_trailing_slash(monkeypatch):

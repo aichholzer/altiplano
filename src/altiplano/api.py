@@ -13,7 +13,7 @@ from typing import Any
 
 import httpx
 
-from altiplano.config import _base, _headers
+from altiplano.config import _base, _conf, _headers, _is_truthy
 
 # Vikunja has no null for a date. An unset one is Go's zero time, both on the
 # wire and in the database. Writing this value back is how a date is cleared.
@@ -196,3 +196,25 @@ def _task_summary(t: dict) -> dict:
         "done": t.get("done"),
         "priority": t.get("priority"),
     }
+
+
+def _compact_writes() -> bool:
+    """True when ALTIPLANO_COMPACT_WRITES asks the write tools for a short acknowledgement.
+
+    The setting is read through `_conf`, the environment variable first and then the
+    config file, the same order as `VIKUNJA_URL`. `1`, `true`, `yes`, and `on` count
+    as on, case-insensitively, with surrounding spaces ignored. Anything else, and an
+    unset setting, keeps the full objects.
+    """
+    return _is_truthy(_conf("ALTIPLANO_COMPACT_WRITES"))
+
+
+def _compact_result(result: Any) -> Any:
+    """Apply compact mode to a write result.
+
+    A dict carrying an `"id"` key is a task. It is reduced to the summary. Anything
+    else, a special answer such as an `unchanged` marker, passes through unchanged.
+    """
+    if _compact_writes() and isinstance(result, dict) and "id" in result:
+        return _task_summary(result)
+    return result

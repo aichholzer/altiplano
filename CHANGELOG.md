@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here.
 
+## [2.1.0]
+
+### Added
+
+- `ALTIPLANO_COMPACT_WRITES`, an opt-in setting, read from the environment or the
+  config file. Set to `1`, `true`, `yes`, or `on`, it makes `create_task` and
+  `update_task` return the task summary (`id`, `identifier`, `title`, `done`,
+  `priority`) and `add_comment` return the comment id and task id. An agent that writes a long description no longer reads it
+  straight back. Unset, or any other value, keeps the full responses.
+
+### Changed
+
+- `ALTIPLANO_HTTP_ALLOW_UNAUTHENTICATED` ignores spaces around its value, and
+  `" true "` now reads as on. It shares `config._is_truthy()` with
+  `ALTIPLANO_COMPACT_WRITES`.
+
 ## [2.0.6]
 
 ### Changed

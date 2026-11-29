@@ -158,8 +158,10 @@ def test_loopback_detection(host, expected):
 
 @pytest.mark.parametrize(
     ("value", "expected"),
-    [("1", True), ("true", True), ("TRUE", True), ("yes", True), ("on", True),
-     ("0", False), ("false", False), ("", False), ("maybe", False)],
+    [
+        ("1", True), (" true ", True), ("TRUE", True), ("yes", True), ("on", True),
+        ("0", False), ("false", False), ("", False), ("maybe", False),
+    ],
 )
 def test_the_opt_out_reads_only_explicit_affirmatives(monkeypatch, value, expected):
     monkeypatch.setenv("ALTIPLANO_HTTP_ALLOW_UNAUTHENTICATED", value)

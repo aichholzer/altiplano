@@ -80,14 +80,13 @@ from mcp.server.transport_security import TransportSecuritySettings
 
 from altiplano import __version__
 from altiplano.clients import _CLIENTS_FILE, _clients, _resolve
-from altiplano.config import _acting_as, _base
+from altiplano.config import _acting_as, _base, _is_truthy
 from altiplano.server import mcp
 
 _LOG = logging.getLogger("altiplano.http")
 
 _LOCAL_HOSTS = ("127.0.0.1:*", "localhost:*", "[::1]:*")
 _LOCAL_ORIGINS = ("http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*")
-_TRUE = frozenset({"1", "true", "yes", "on"})
 
 Scope = dict[str, Any]
 Receive = Callable[[], Awaitable[dict[str, Any]]]
@@ -127,7 +126,7 @@ def _host() -> str:
 
 
 def _unauthenticated_requested() -> bool:
-    return os.environ.get("ALTIPLANO_HTTP_ALLOW_UNAUTHENTICATED", "").lower() in _TRUE
+    return _is_truthy(os.environ.get("ALTIPLANO_HTTP_ALLOW_UNAUTHENTICATED"))
 
 
 def _is_loopback(host: str) -> bool:
