@@ -106,10 +106,14 @@ should not branch on the version unless the endpoint itself differs.
 
 ## What a pull request needs
 
-- One concern per commit.
+- One concern per commit, and no task tracker references in commit messages.
 - A version bump across `pyproject.toml`, `src/altiplano/__init__.py`, and `uv.lock`,
   with a `CHANGELOG.md` entry under the matching heading. A new tool is a minor bump.
 - Ruff clean and the test suite passing.
-- Australian spelling in prose, and no em dashes.
+- Australian spelling in prose. No em dashes, and no emoji.
+- Oxford comma in every list.
+- Never describe something by what it is not. Write the mechanism.
+- Nothing hangs off the end of a finished sentence. A trailing clause opening with
+  `so`, `because`, `since`, or `which means` becomes its own sentence, or goes.
 
 Documentation-only changes skip the version bump and the change log entry.
