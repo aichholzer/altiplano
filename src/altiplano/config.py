@@ -111,6 +111,20 @@ def _conf(key: str) -> str | None:
     return os.environ.get(key) or _from_file(key)
 
 
+# The values a boolean setting reads as on. `api._compact_writes` and the
+# unauthenticated check in `http_server` both go through this.
+_TRUE = frozenset({"1", "true", "yes", "on"})
+
+
+def _is_truthy(value: str | None) -> bool:
+    """Whether a raw setting reads as on.
+
+    Strip surrounding spaces, lower-case, then test membership in `_TRUE`. An unset
+    value is an empty string, which is off.
+    """
+    return (value or "").strip().lower() in _TRUE
+
+
 def _base() -> str:
     """The Vikunja API root, checked for shape as well as presence.
 

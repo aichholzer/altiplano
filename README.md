@@ -300,7 +300,7 @@ Vikunja resolves `@mentions` during Markdown conversion and notifies the named u
 
 ### Compact write responses (opt-in)
 
-Write tools return full objects by default. Set `ALTIPLANO_COMPACT_WRITES` to `1`, `true`, `yes`, or `on` to reduce three of them. `create_task` and `update_task` then return the task summary (`id`, `identifier`, `title`, `done`, `priority`), and `add_comment` returns `{"id": <comment id>, "task_id": <task id>}`. Any other value, and an unset variable, keeps the full responses.
+Write tools return full objects by default. Set `ALTIPLANO_COMPACT_WRITES` to `1`, `true`, `yes`, or `on` to reduce three of them. It is read the same way as `VIKUNJA_URL`: the environment variable first, then the config file, `~/.config/altiplano/env`. `create_task` and `update_task` then return the task summary (`id`, `identifier`, `title`, `done`, `priority`), and `add_comment` returns `{"id": <comment id>, "task_id": <task id>}`. Any other value, and an unset variable, keeps the full responses.
 
 ## Compatibility
 

@@ -1457,21 +1457,16 @@ def test_update_task_compact_returns_the_summary(api, run, api_version, monkeypa
     }
 
 
-@pytest.mark.parametrize("api_version", [1, 2])
-def test_update_task_compact_passes_a_result_without_an_id_through(api, run, api_version, monkeypatch):
-    """A special answer, such as an "unchanged" marker, must not be summarised.
+@pytest.mark.parametrize("api_version", [2])
+def test_update_task_compact_passes_a_304_marker_through(api, run, monkeypatch):
+    """A v2 PATCH that changes nothing answers 304, which decodes to the `unchanged` marker.
 
-    On v1 the read returns the task and the write returns the marker; the marker is
-    the write answer and is what `_compact_result` sees. On v2 the PATCH answer is
-    the marker directly.
+    The marker has no `"id"` key. Compact mode passes it through rather than
+    summarising it. v1 never produces the marker.
     """
     monkeypatch.setenv("ALTIPLANO_COMPACT_WRITES", "1")
-    marker = {"status": "unchanged"}
-    if api_version == 1:
-        api.returns_in_order(httpx.Response(200, json=FULL_TASK), httpx.Response(200, json=marker))
-    else:
-        api.returns(marker)
-    assert run(tasks.update_task(7, done=True)) == marker
+    api.returns_raw(304)
+    assert run(tasks.update_task(7, done=True)) == {"ok": True, "unchanged": True}
 
 
 @pytest.mark.parametrize("value", ["0", "", "no", "off"])
