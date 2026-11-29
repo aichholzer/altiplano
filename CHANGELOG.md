@@ -12,6 +12,12 @@ All notable changes to this project are documented here.
   `priority`) and `add_comment` return the comment id and task id. An agent that writes a long description no longer reads it
   straight back. Unset, or any other value, keeps the full responses.
 
+### Changed
+
+- `ALTIPLANO_HTTP_ALLOW_UNAUTHENTICATED` ignores spaces around its value, and
+  `" true "` now reads as on. It shares `config._is_truthy()` with
+  `ALTIPLANO_COMPACT_WRITES`.
+
 ## [2.0.6]
 
 ### Changed
