@@ -95,6 +95,11 @@ tools to the routing-table test in `tests/test_tools.py` and to the exact set in
 Tool docstrings are shipped text. MCP clients read them as tool descriptions. A wrong
 one misleads every caller, silently.
 
+A tool reports a failure by raising `ValueError`, `RuntimeError`, or an httpx error.
+`app.py` re-raises those as the SDK's `ToolError`, and the client reads the message.
+The text of any other exception stays on the server, and the client is sent the tool
+name alone.
+
 ## Two API versions
 
 `VIKUNJA_URL` decides everything. A URL ending in `/api/v2` selects v2, and anything
