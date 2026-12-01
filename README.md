@@ -87,6 +87,8 @@ Add a local server entry:
 
 > `--refresh-package altiplano` checks PyPI for a current release. If an older version still starts, close the client and run `uv cache clean altiplano`.
 
+> This entry asks PyPI on every start, and the server does not start while PyPI is unreachable. `"args": ["altiplano"]` starts from uv's cache with no network. It stays on the cached release until `uv cache clean altiplano`.
+
 ### 4. Verify with one call
 
 Restart or reconnect your MCP client, then call `list_projects()`. Any list, an empty one included, confirms that Altiplano reaches Vikunja with the configured credentials.
