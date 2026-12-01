@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here.
 
+## [2.1.1]
+
+### Fixed
+
+- A failed tool call reports its cause to the client again. MCP SDK 2.1.0 began
+  sending the text of its own `ToolError` alone, and every failure Altiplano raises
+  arrived as the bare line `Error executing tool <name>`: a refused argument,
+  Vikunja's answer to a rejected request, and the explanation `list_board` gives for a
+  `401` on the v2 route. Each tool is registered inside a wrapper that re-raises
+  `ValueError`, `RuntimeError`, and `httpx.HTTPError` as `ToolError`. A failure with an
+  empty message, such as an httpx timeout, is reported by its type name. Any other
+  exception stays withheld, and the SDK logs its traceback on the server.
+
 ## [2.1.0]
 
 ### Added

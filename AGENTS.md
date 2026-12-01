@@ -97,6 +97,11 @@ Adding a tool means three edits beyond the tool itself: import its module from
 exact set in `tests/test_smoke.py`. Both tests fail on an unregistered or
 undocumented tool. A new tool reaches both transports with no further work.
 
+A tool reports a failure by raising `ValueError`, `RuntimeError`, or an httpx error.
+`app.py` re-raises those as the SDK's `ToolError`, and the client reads the message.
+The text of any other exception stays on the server, and the client is sent the tool
+name alone.
+
 ## Conventions
 
 - Tool docstrings are shipped text. MCP clients read them as tool descriptions. A
